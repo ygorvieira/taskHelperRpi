@@ -162,7 +162,7 @@ def menu():
 
 	while True:
 		print("1 - Listar todas as tarefas")
-		print("2 - Nova tarefa")
+		print("2 - Criar Nova tarefa")
 		print("3 - Editar tarefa")
 		print("4 - Concluir tarefa")
 		print("5 - Adiar tarefa")
