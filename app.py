@@ -161,7 +161,7 @@ def menu():
 	carrega_todas_tarefas(tarefas)
 
 	while True:
-		print("1 - Listar tarefas")
+		print("1 - Listar todas as tarefas")
 		print("2 - Nova tarefa")
 		print("3 - Editar tarefa")
 		print("4 - Concluir tarefa")
