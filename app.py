@@ -17,6 +17,7 @@ def salva_tarefas(tarefas):
 	with open(ARQUIVO_TAREFAS, "w") as f:
 		json.dump(tarefas, f, indent=4)
 
+
 def tarefas_pendentes(tarefas):
 	hoje = datetime.now().date()
 
@@ -42,7 +43,7 @@ def tarefas_pendentes(tarefas):
 			print(f"[{index}] {tarefa['nome']}")
 			possuiTarefas = True
 
-	if not possuiTarefa:
+	if not possuiTarefas:
 		print("Nenhuma tarefa pendente.")
 
 	print()
@@ -142,6 +143,10 @@ def carrega_todas_tarefas(tarefas):
 	print("\n===TAREFAS===\n")
 
 	for indice, tarefa in enumerate(tarefas):
+
+		if tarefa["completa"]:
+			continue
+
 		status = "X" if tarefa["completa"] else " "
 
 		prazo = ""
@@ -158,7 +163,7 @@ def carrega_todas_tarefas(tarefas):
 def menu():
 	tarefas = carrega_tarefas()
 
-	carrega_todas_tarefas(tarefas)
+	tarefas_pendentes(tarefas)
 
 	while True:
 		print("1 - Listar todas as tarefas")
