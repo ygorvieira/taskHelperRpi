@@ -5,6 +5,7 @@ import os
 from datetime import datetime, timedelta
 
 ARQUIVO_TAREFAS = "tarefas.json"
+ARQUIVO_CONCLUIDAS = "concluidas.json"
 
 def carrega_tarefas():
 	if not os.path.exists(ARQUIVO_TAREFAS):
@@ -17,10 +18,18 @@ def salva_tarefas(tarefas):
 	with open(ARQUIVO_TAREFAS, "w") as f:
 		json.dump(tarefas, f, indent=4)
 
+def carrega_tarefas_concluidas():
+	if not os.path.exists(ARQUIVO_CONCLUIDAS):
+		return []
+
+	with open(ARQUIVO_CONCLUIDAS, "r") as f:
+		return json.load(f)
+
+def salva_tarefas_concluidas(tarefas):
+	with open(ARQUIVO_CONCLUIDAS, "w") as f:
+		json.dump(tarefas, f, indent=4) 
 
 def tarefas_pendentes(tarefas):
-	hoje = datetime.now().date()
-
 	print("\n===Olá, Ygor! Confira suas tarefas para hoje!===\n")
 
 	possuiTarefas = False
@@ -30,14 +39,8 @@ def tarefas_pendentes(tarefas):
 			continue
 
 		if tarefa["possui_prazo"]:
-			prazo = datetime.strptime(
-				tarefa["prazo"],
-				"%Y-%m-%d"
-			).date()
-
-			if prazo <= hoje:
-				print(f"[{index}] {tarefa['nome']} ({tarefa['prazo']})")
-				possuiTarefas = True
+			print(f"[{index}] {tarefa['nome']} | Prazo: {tarefa['prazo']}")
+			possuiTarefas = True
 
 		else:
 			print(f"[{index}] {tarefa['nome']}")
@@ -67,6 +70,7 @@ def adiciona_tarefa(tarefas):
 
 	salva_tarefas(tarefas)
 
+
 def edita_tarefa(tarefas):
 	carrega_todas_tarefas(tarefas)
 
@@ -93,6 +97,7 @@ def edita_tarefa(tarefas):
 
 	print("Tarefa editada com sucesso.\n")
 
+
 def completa_tarefa(tarefas):
 	carrega_todas_tarefas(tarefas)
 
@@ -102,11 +107,22 @@ def completa_tarefa(tarefas):
 		print("Índice inválido.\n")
 		return
 
-	tarefas[indice]["completa"] = True
+	tarefas_concluidas = carrega_tarefas_concluidas()
+
+	tarefa = tarefas.pop(indice)
+
+	tarefa["completa"] = True
+	tarefa["concluida_em"] = datetime.now().strftime(
+		"%Y-%m-%d %H:%M:%S"
+	)
+
+	tarefas_concluidas.append(tarefas)
 
 	salva_tarefas(tarefas)
+	salva_tarefas_concluidas(tarefas_concluidas)
 
 	print("Tarefa concluída. Parabéns!")
+
 
 def adiar_tarefa(tarefas):
 	carrega_todas_tarefas(tarefas)
@@ -159,6 +175,7 @@ def carrega_todas_tarefas(tarefas):
 			print(f"[{indice}] [{status}] {tarefa['nome']}")
 
 	print()
+
 
 def menu():
 	tarefas = carrega_tarefas()
